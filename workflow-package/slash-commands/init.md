@@ -24,8 +24,8 @@ Argument: $ARGUMENTS
    - `%USERPROFILE%\projects\reference\claude-solo-dev-workflow\workflow-package\` (Windows)
    - `~/claude-solo-dev-workflow/workflow-package/` (Mac/Linux) or `%USERPROFILE%\claude-solo-dev-workflow\workflow-package\` (Windows)
    If not found, clone it to a temporary location:
-   - Mac/Linux: `git clone https://github.com/MsShawnP/claude-solo-dev-workflow.git /tmp/claude-solo-dev-workflow`
-   - Windows: `git clone https://github.com/MsShawnP/claude-solo-dev-workflow.git "$env:TEMP\claude-solo-dev-workflow"`
+   - Mac/Linux: `git clone https://github.com/lailarallc/claude-solo-dev-workflow.git /tmp/claude-solo-dev-workflow`
+   - Windows: `git clone https://github.com/lailarallc/claude-solo-dev-workflow.git "$env:TEMP\claude-solo-dev-workflow"`
    and use the `workflow-package/` directory within as the source.
 3. Check if any workflow files already exist (CLAUDE.md, PLAN.md,
    HANDOFF.md, DECISIONS.md, FAILURES.md, .claude/commands/). If

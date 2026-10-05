@@ -30,6 +30,18 @@ Pull from the previous HANDOFF.md entry if available.
 **What we did:** The work performed this session. Specific, not
 "worked on the report." Use bullets if multiple distinct things.
 
+**Sibling surfaces:** One line per fix this session — the surface the
+fix belongs to, its sibling branches or call sites, and which were
+checked. Example: `normalizeDate — 4 branches (Excel serial, Date
+object, strict-format, string fallback); all 4 now UTC-anchored.` A
+fix with no siblings says so: `single call site, no siblings.` A fix
+whose siblings you did not check says that instead of going silent.
+Write "n/a — no fixes this session" only when there were none.
+
+The test, applied before you write the line: could someone satisfy
+this fix while leaving an identical defect three lines away? If yes,
+the fix is scoped to the repro and is not done.
+
 **What worked:** Approaches that succeeded. Why they worked, if
 non-obvious.
 
@@ -68,7 +80,10 @@ Format:
 
 **Started from:** [Starting point line]
 
-**Did:** [What we did, condensed]
+**Did:** [What we did, condensed. When a fix's siblings were checked
+but not fixed, carry that into **Next** as a tracked item — a known
+defect recorded only in prose has the same half-life as a prevention
+rule written and never widened.]
 
 **State:** [State now]
 
@@ -175,6 +190,14 @@ Do not create the tag automatically. Suggest it; let the user decide.
 
 - Do not skip the user-confirmation step on the summary. The summary
   drives everything else.
+- Do not leave **Sibling surfaces** blank, vague, or "n/a" when the
+  session contained a fix. It is a gate, not a formality: in the July
+  2026 audit cycle, every single time this was checked across the
+  portfolio — five for five — the same defect existed on a second
+  surface that the fix had not touched. Enumerating costs one sentence
+  per fix. If a fix's siblings were genuinely not checked, write that
+  down; an unchecked sibling recorded is recoverable, an unchecked
+  sibling unmentioned is a fourteen-month bug.
 - If the user says "skip the summary, just commit," do that — but
   HANDOFF.md still gets a minimal entry.
 - Push to remote automatically after commit (handled in Step 6).
