@@ -7,7 +7,7 @@ at your plan and asking: "Will this approach actually work? What's
 going to break? What are you not thinking about?"
 
 Run this AFTER /plan-ceo-review (plan has product approval) and
-BEFORE /ce:brainstorm or /ce:plan.
+BEFORE /ce-brainstorm or /ce-plan.
 
 Argument: $ARGUMENTS
 - If $ARGUMENTS is provided, treat it as additional context.
@@ -30,7 +30,7 @@ Read CLAUDE.md and PLAN.md. Look specifically at:
 
 If there's no technical detail to review, tell the user:
 > "There's not enough technical detail to review yet. Run
-> /ce:brainstorm to spec out the approach, then come back for
+> /ce-brainstorm to spec out the approach, then come back for
 > the architecture review."
 
 ### Step 2: Engineering review
@@ -83,8 +83,8 @@ Evaluate the technical approach:
 Rate the technical approach:
 
 **Sound:** "The technical approach is solid. Known risks are
-manageable. Proceed to /ce:brainstorm to spec it out, or
-/ce:plan if the spec is clear enough."
+manageable. Proceed to /ce-brainstorm to spec it out, or
+/ce-plan if the spec is clear enough."
 
 **Needs work:** "The approach will probably work, but [specific
 concerns]. Suggestions: [specific changes]. Update the plan,

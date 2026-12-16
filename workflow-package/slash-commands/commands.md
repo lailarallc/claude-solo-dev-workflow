@@ -69,15 +69,15 @@ Phase 1 — Build the right thing
 
 Phase 2 — Build it right
    5. /init               Scaffold project files
-   6. /ce:brainstorm      Spec out the approach
-   7. /ce:plan            Detailed implementation plan
-   8. /ce:work            Execute the plan
-   9. /ce:review          Multi-reviewer code review
+   6. /ce-brainstorm      Spec out the approach
+   7. /ce-plan            Detailed implementation plan
+   8. /ce-work            Execute the plan
+   9. /ce-code-review     Multi-reviewer code review
   10. /qa                 Test it in a browser
 
 Phase 3 — Finish and learn
   11. /pre-ship           Verify it works from scratch, no secrets
-  12. /ce:compound        Capture learnings for future sessions
+  12. /ce-compound        Capture learnings for future sessions
   13. Ship
 
 While working, repeat as needed:
@@ -101,7 +101,7 @@ TIER SHORTCUT — you don't always need all 12 steps
 
   Medium (feature, weekend project)
          Skip steps 2-4. Start at /clarify, then
-         /init → /ce:brainstorm → /ce:plan → build.
+         /init → /ce-brainstorm → /ce-plan → build.
 
   Heavy  (product, maintained > 3 months)
          All 12 steps.

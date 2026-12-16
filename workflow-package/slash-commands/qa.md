@@ -6,8 +6,8 @@ QA testing pass. Uses the gstack headless browser to open your
 project, click through it, and verify that things actually work
 the way they should.
 
-Run this AFTER /ce:work (you've built something) or AFTER /improve
-(you've fixed things) and BEFORE /ce:compound or shipping.
+Run this AFTER /ce-work (you've built something) or AFTER /improve
+(you've fixed things) and BEFORE /ce-compound or shipping.
 
 Argument: $ARGUMENTS
 - If $ARGUMENTS is provided, treat it as what to focus testing on
@@ -121,7 +121,7 @@ NOT TESTED:
 ```
 
 After the report:
-- If everything passed → "QA looks good. Ready for /ce:compound
+- If everything passed → "QA looks good. Ready for /ce-compound
   to capture learnings, then ship."
 - If there are failures → "Found [N] issues. Want to fix them now?
   After fixing, run /qa again to verify."
@@ -133,7 +133,7 @@ After the report:
 - Take screenshots. A screenshot of a bug is worth more than a
   description of a bug.
 - Don't test things that can't be tested in a browser (internal
-  functions, database queries, etc.). Those are /ce:review's job.
+  functions, database queries, etc.). Those are /ce-code-review's job.
 - If the project can't be tested in a browser (pure library, CLI
   tool, data pipeline), say so and suggest alternative verification
   approaches instead.

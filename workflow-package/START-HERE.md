@@ -124,8 +124,8 @@ them from inside Claude Code:
    EveryInc/compound-engineering-plugin
    ```
 4. Go to the **Discover** tab and install:
-   - **compound-engineering** — gives you `/ce:brainstorm`,
-     `/ce:plan`, `/ce:work`, `/ce:review`, `/ce:compound`
+   - **compound-engineering** — gives you `/ce-brainstorm`,
+     `/ce-plan`, `/ce-work`, `/ce-code-review`, `/ce-compound`
      (the build-phase commands)
    - **gstack** — gives you `/office-hours`, `/plan-ceo-review`,
      `/plan-eng-review`, `/qa` (review gates and browser testing)

@@ -230,18 +230,18 @@ OPTIONAL: More skills you can use anytime
                 what you actually want. Great when you have
                 a fuzzy idea but aren't sure how to scope it.
 
-  /ce:brainstorm — Explore what to build through back-and-
+  /ce-brainstorm — Explore what to build through back-and-
                 forth conversation. Good before you commit
                 to an approach.
 
-  /ce:plan    — Creates a detailed implementation plan with
+  /ce-plan    — Creates a detailed implementation plan with
                 research. Use after you know WHAT to build
                 but want help figuring out HOW.
 
-  /ce:work    — Executes a plan efficiently. Use when you
+  /ce-work    — Executes a plan efficiently. Use when you
                 have a plan and want to get it done.
 
-  /ce:review  — Multi-reviewer code review. Run before you
+  /ce-code-review — Multi-reviewer code review. Run before you
                 consider something done.
 
   /commands   — Quick reference card with all commands.
