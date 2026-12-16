@@ -119,11 +119,14 @@ secrets.*
 Thumbs.db
 ```
 
-If a .gitignore already exists, do not modify it. Instead, check
-whether it covers the secrets patterns above (`.env`, `.env.*`,
-`*.pem`, `*.key`, `credentials.*`, `secrets.*`). If any are missing,
-list them and ask the user whether to append them. Append only on
-yes.
+If a .gitignore already exists, do not replace it or change its
+existing lines. Check whether it ignores the secrets files above:
+run `git check-ignore -q --no-index` on `.env`, `.env.local`,
+`prod.env`, `x.pem`, `x.key`, `credentials.json` and `secrets.yml`.
+List any that are not ignored and ask the user whether to append the
+matching patterns. Append only on yes. If you append `.env.*`, put
+`!.env.example` on the line after it so the example file stays
+committed.
 
 ## Step 6: Initial commit
 
