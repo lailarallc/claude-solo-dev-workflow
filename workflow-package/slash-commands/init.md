@@ -128,10 +128,14 @@ yes.
 ## Step 6: Initial commit
 
 1. **Secret check before staging.** Run `git status --porcelain
-   --untracked-files=all`. If any listed file is named `.env`,
-   `.env.*` (except `.env.example`), `*.pem`, `*.key`,
-   `credentials.*` or `secrets.*`, stop: name the file, do not stage
-   anything, and ask the user to add it to .gitignore first.
+   --untracked-files=all`. Look at new files (`??`, `A`) and changed
+   tracked files (`M`, and the new name in `R`); skip deletions (`D`).
+   If any file name, in any folder, matches `.env`, `.env.*` (except
+   `.env.example`), `*.env`, `*.pem`, `*.key`, `credentials.*` or
+   `secrets.*`, stop: name the file and do not stage anything. For a
+   new file, ask the user to add it to .gitignore. For a file git
+   already tracks, .gitignore does not help: tell the user to run
+   `git rm --cached <file>` and then add it to .gitignore.
 2. `git add -A`
 3. `git commit -m "chore: initialize project with solo dev workflow"`
 4. Report the commit hash and file list.
