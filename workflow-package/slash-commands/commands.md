@@ -93,7 +93,7 @@ FULL WORKFLOW ORDER — improving existing projects
    3. /wrap               End the session
 
 ---------------------------------------------------
-TIER SHORTCUT — you don't always need all 12 steps
+TIER SHORTCUT — you don't always need all 13 steps
 ---------------------------------------------------
 
   Quick  (throwaway, < 1 day)
@@ -104,7 +104,7 @@ TIER SHORTCUT — you don't always need all 12 steps
          /init → /ce-brainstorm → /ce-plan → build.
 
   Heavy  (product, maintained > 3 months)
-         All 12 steps.
+         All 13 steps.
 
 ---------------------------------------------------
 TIP: Type / and you'll see a list of all commands.
