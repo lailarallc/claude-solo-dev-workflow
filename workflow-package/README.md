@@ -150,12 +150,12 @@ You don't have to remember what to do — the workflow prompts you:
 
    **Mac/Linux:**
    ```
-   git clone https://github.com/MsShawnP/claude-solo-dev-workflow.git ~/projects/reference/claude-solo-dev-workflow
+   git clone https://github.com/lailarallc/claude-solo-dev-workflow.git ~/projects/reference/claude-solo-dev-workflow
    ```
 
    **Windows (PowerShell):**
    ```
-   git clone https://github.com/MsShawnP/claude-solo-dev-workflow.git "$env:USERPROFILE\projects\reference\claude-solo-dev-workflow"
+   git clone https://github.com/lailarallc/claude-solo-dev-workflow.git "$env:USERPROFILE\projects\reference\claude-solo-dev-workflow"
    ```
 
 2. Copy the slash commands to your global Claude commands:

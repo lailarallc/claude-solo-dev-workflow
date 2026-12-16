@@ -90,12 +90,12 @@ In your terminal:
 
 **Windows (PowerShell):**
 ```
-git clone https://github.com/MsShawnP/claude-solo-dev-workflow.git "$env:USERPROFILE\projects\reference\claude-solo-dev-workflow"
+git clone https://github.com/lailarallc/claude-solo-dev-workflow.git "$env:USERPROFILE\projects\reference\claude-solo-dev-workflow"
 ```
 
 **Mac/Linux:**
 ```
-git clone https://github.com/MsShawnP/claude-solo-dev-workflow.git ~/projects/reference/claude-solo-dev-workflow
+git clone https://github.com/lailarallc/claude-solo-dev-workflow.git ~/projects/reference/claude-solo-dev-workflow
 ```
 
 ### Step 2: Copy the commands into Claude Code
