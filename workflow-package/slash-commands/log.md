@@ -51,10 +51,15 @@ Argument: $ARGUMENTS
 After the entry is written:
 
 1. Run `git status` to see what's changed.
-2. Run `git add -A` to stage all modified and new files.
-3. Run `git commit -m "log: <What changed line>"` using the headline
+2. **Secret check before staging.** Run `git status --porcelain
+   --untracked-files=all`. If any listed file is named `.env`,
+   `.env.*` (except `.env.example`), `*.pem`, `*.key`,
+   `credentials.*` or `secrets.*`, stop: name the file, do not stage
+   anything, and ask the user to add it to .gitignore first.
+3. Run `git add -A` to stage all modified and new files.
+4. Run `git commit -m "log: <What changed line>"` using the headline
    from the entry as the commit message.
-4. Report back the commit hash and the list of files committed.
+5. Report back the commit hash and the list of files committed.
 
 Rules for the commit:
 - Do not push. Local save point only.

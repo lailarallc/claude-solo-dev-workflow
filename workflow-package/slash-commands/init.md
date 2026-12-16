@@ -127,9 +127,14 @@ yes.
 
 ## Step 6: Initial commit
 
-1. `git add -A`
-2. `git commit -m "chore: initialize project with solo dev workflow"`
-3. Report the commit hash and file list.
+1. **Secret check before staging.** Run `git status --porcelain
+   --untracked-files=all`. If any listed file is named `.env`,
+   `.env.*` (except `.env.example`), `*.pem`, `*.key`,
+   `credentials.*` or `secrets.*`, stop: name the file, do not stage
+   anything, and ask the user to add it to .gitignore first.
+2. `git add -A`
+3. `git commit -m "chore: initialize project with solo dev workflow"`
+4. Report the commit hash and file list.
 
 Do not push. Do not create tags — the user decides when to tag.
 
