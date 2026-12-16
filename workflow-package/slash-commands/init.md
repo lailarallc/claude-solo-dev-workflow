@@ -75,15 +75,16 @@ Copy from the workflow-package `slash-commands/` directory:
 Also copy this file (`init.md`) into `.claude/commands/init.md` so
 future projects can be initialized the same way.
 
-## Step 5: Create .gitignore (if one doesn't exist)
+## Step 5: Create or check .gitignore
 
 If no .gitignore exists, create one with sensible defaults:
 
 ```
-# Rendered output
-*.html
+# Rendered output (Quarto / R Markdown)
 _freeze/
 _site/
+# Uncomment only if your .html files are build output, not source:
+# *.html
 
 # R
 .Rproj.user/
@@ -100,7 +101,13 @@ venv/
 
 # Environment and secrets
 .env
+.env.*
+!.env.example
 *.env
+*.pem
+*.key
+credentials.*
+secrets.*
 
 # Data files (uncomment if needed)
 # *.db
@@ -112,7 +119,11 @@ venv/
 Thumbs.db
 ```
 
-If a .gitignore already exists, skip this step — do not modify it.
+If a .gitignore already exists, do not modify it. Instead, check
+whether it covers the secrets patterns above (`.env`, `.env.*`,
+`*.pem`, `*.key`, `credentials.*`, `secrets.*`). If any are missing,
+list them and ask the user whether to append them. Append only on
+yes.
 
 ## Step 6: Initial commit
 
