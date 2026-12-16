@@ -28,7 +28,7 @@ The author wants to share this with a friend who has never coded. The audit (202
 ### Week 3 — Positioning
 
 - [x] **Rewrite README to lead with session continuity** — New intro leads with "the problem nobody else solves" and points beginners to START-HERE.md.
-- [x] **Add basic test awareness** — Added test nudge to CLAUDE.md template and expanded /pre-ship with a test section. Don't need full TDD �� just awareness that testing exists and matters.
+- [x] **Add basic test awareness** — Added test nudge to CLAUDE.md template and expanded /pre-ship with a test section. Don't need full TDD — just awareness that testing exists and matters.
 
 ## Out of scope for this arc
 
@@ -103,6 +103,42 @@ Steps:
 
 ---
 
+## Improvement arc — 2026-12-16
+
+### Goal
+
+Improvement pass: make the package's commands name real plugin commands, clone from the right owner, and stop a beginner's secrets file from being committed or pushed by /init, /log or /wrap.
+
+### Why this arc, why now
+
+Scheduled /improve batch on 2026-12-16 (last audit 2026-10-01, audit-only). Owner concerns, taken from HANDOFF.md: README and START-HERE still cloned from MsShawnP. Audit found: PR #7 fixed /ce:review in improve.md only, leaving 30 stale /ce:* references in nine files; init.md's .gitignore missed .env.*, *.pem, *.key, credentials.*, secrets.* and ignored *.html; init, log and wrap ran `git add -A` with no secrets check, and wrap pushes right after; FAILURES.md missing; commands.md said 12 steps for a 13-step list.
+
+### Tasks
+
+- [x] Rename /ce:brainstorm, /ce:plan, /ce:work, /ce:review, /ce:compound to the plugin's ce-* names in every package file
+- [x] Point clone URLs in README and START-HERE at lailarallc
+- [x] init.md .gitignore: add secrets patterns and `!.env.example`, stop ignoring *.html by default, check an existing .gitignore with `git check-ignore` and ask before appending
+- [x] init/log/wrap: secret check before `git add -A` (covers *.env; skips deletions; tracked files pointed at `git rm --cached`)
+- [x] commands.md: 13 steps
+- [x] Create FAILURES.md
+
+### Out of scope
+
+- Re-vendoring init.md into the 6 consumer repos and installing the changed commands into ~/.claude: owner's call (see HANDOFF Needs you).
+- One shared secret-check reference instead of three copies: each command is copied into projects on its own, so a shared file would not travel with it. The copies are kept identical and checked by script instead.
+- Narrowing `credentials.*` / `secrets.*` to data extensions (they also ignore a source file like `secrets.py`): judgment call, left for the owner.
+- log.md runs `git status` twice (step 1 and the porcelain check): harmless.
+- Stale unchecked boxes in the "Decomposition: Week 1" section above: history, left as-is.
+
+### Definition of done
+
+- `grep -rn '/ce:' workflow-package README.md` returns nothing, and every `/ce-*` name used is one of ce-brainstorm, ce-plan, ce-work, ce-code-review, ce-compound.
+- No `github.com/MsShawnP` URL in the package.
+- The .gitignore block in init.md, written into a fresh repo, makes `git check-ignore` report .env, .env.local, prod.env, x.pem, x.key, credentials.json, secrets.yml and config/.env as ignored, and .env.example and index.html as not ignored.
+- The secret-check text is word-for-word the same in init.md, log.md and wrap.md.
+
+---
+
 ## Arc history
 
 (No prior arcs — this is the first structured arc for this project.)
@@ -121,3 +157,10 @@ Steps:
 - **Verified OK:** gitleaks 8.30.1 with repo config: 0 leaks across 20 commits and working tree; repo .gitignore covers .env, .env.*, *.pem, *.key, credentials.*, secrets.*; pre-commit hook installed and resolves; all relative Markdown links resolve; no binaries tracked; README has what/how/stack; design-system path exists; main is 0 ahead / 0 behind origin/main. No test suite (pure Markdown), no DB tests. Security and code-quality reviews done manually (/security-review and /ce:review skills not run from the subagent); no data-correctness review (no calculations). Tree was dirty before the audit (M log.md, M wrap.md, ?? workflow-package/.gitleaks.toml), so this entry is not committed.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-30
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve batch, no owner interview)
+- **What was reviewed:** all package slash commands, README/START-HERE, templates, workflow files, git history (gitleaks), branches; ce-code-review (correctness, testing, maintainability + project-standards)
+- **What was fixed:** stale /ce:* command names (30 refs, 9 files); MsShawnP clone URLs; init .gitignore secrets coverage and *.html default; existing-.gitignore check by `git check-ignore`; secret check before staging in init/log/wrap; commands.md step count; FAILURES.md created; corrupted em dash in this file
+- **Deferred:** re-vendor init.md to consumers and install commands to ~/.claude (owner); shared secret-check file (commands travel alone); narrowing credentials.*/secrets.*; worktree-doctrine conflict (owner)
+- **Next review:** 2027-01-13
