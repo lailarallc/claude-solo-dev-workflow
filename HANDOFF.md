@@ -24,3 +24,23 @@
 3. Remaining content-gap-analysis follow-ups are in that repo's HANDOFF.
 
 ---
+
+## 2026-12-16 (/improve batch)
+
+**Branch / worktree:** `claude/improve-2026-12-16` at `C:\Users\mssha\projects\reference\claude-solo-dev-workflow-improve-2026-12-16`. Local commits only, not pushed.
+
+**Did:** Renamed 30 stale /ce:* command references to the plugin's ce-* names (9 files). Pointed README/START-HERE clone URLs at lailarallc (closes item 1 of the 2026-10-06 Next list). init.md .gitignore now covers .env.*, *.env, *.pem, *.key, credentials.*, secrets.* with .env.example kept, and no longer ignores *.html; an existing .gitignore is checked with `git check-ignore` and appended to only on yes. init/log/wrap run a secret check before `git add -A`. commands.md says 13 steps. Created FAILURES.md. ce-code-review run (report-only); its 5 actionable findings fixed or logged.
+
+**State:** No test suite or CI. Verification is a doc-consistency script (stale names, URLs, .gitignore behaviour via `git check-ignore` in a throwaway repo, identical secret-check text, links): 12 failing checks before, 0 after. gitleaks: 0 leaks in history and tree.
+
+**Needs you:**
+1. Merge `claude/improve-2026-12-16` (push + PR).
+2. After merge, re-vendor `.claude/commands/init.md` into the 6 consumer repos that copy it.
+3. Run /update-workflow to install the changed commands (init, log, wrap, commands, clarify, office-hours, plan-eng-review, pre-ship, qa) into ~/.claude/commands. Installed copies already differ from the package (DECISIONS 2026-10-05), so review each diff.
+4. Rule on the conflict: DECISIONS 2026-05-16 says "no worktrees" for this workflow; the global rule (2026-11-11) says one worktree per change.
+5. Branch `claude/objective-keller-31a3a5` holds 1 unmerged commit (d2e38cb, "wrap: full audit and beginner accessibility overhaul"): merge or delete.
+6. Optional: narrow `credentials.*` / `secrets.*` in init's .gitignore to data extensions; as written they also ignore files like secrets.py.
+
+**Next:** Item 1 above. Item 2 of the 2026-10-06 list (add-workflow.md drift in claude-solo-dev-project-improvement-workflow) is still open.
+
+---

@@ -6,7 +6,7 @@ Run this before shipping, sharing, deploying, or calling something
 "done." It catches the things that work on your machine but break
 everywhere else.
 
-Run this AFTER /ce:review and /qa, BEFORE shipping or /ce:compound.
+Run this AFTER /ce-code-review and /qa, BEFORE shipping or /ce-compound.
 
 Argument: $ARGUMENTS
 - If $ARGUMENTS is provided, treat it as context for what kind of
@@ -128,7 +128,7 @@ VERDICT: [READY TO SHIP / FIX THESE FIRST]
 ```
 
 If everything passed:
-> "Looks ready to ship. Run /ce:compound to capture learnings,
+> "Looks ready to ship. Run /ce-compound to capture learnings,
 > then you're done."
 
 If there are failures:

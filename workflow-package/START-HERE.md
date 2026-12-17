@@ -90,12 +90,12 @@ In your terminal:
 
 **Windows (PowerShell):**
 ```
-git clone https://github.com/MsShawnP/claude-solo-dev-workflow.git "$env:USERPROFILE\projects\reference\claude-solo-dev-workflow"
+git clone https://github.com/lailarallc/claude-solo-dev-workflow.git "$env:USERPROFILE\projects\reference\claude-solo-dev-workflow"
 ```
 
 **Mac/Linux:**
 ```
-git clone https://github.com/MsShawnP/claude-solo-dev-workflow.git ~/projects/reference/claude-solo-dev-workflow
+git clone https://github.com/lailarallc/claude-solo-dev-workflow.git ~/projects/reference/claude-solo-dev-workflow
 ```
 
 ### Step 2: Copy the commands into Claude Code
@@ -124,8 +124,8 @@ them from inside Claude Code:
    EveryInc/compound-engineering-plugin
    ```
 4. Go to the **Discover** tab and install:
-   - **compound-engineering** — gives you `/ce:brainstorm`,
-     `/ce:plan`, `/ce:work`, `/ce:review`, `/ce:compound`
+   - **compound-engineering** — gives you `/ce-brainstorm`,
+     `/ce-plan`, `/ce-work`, `/ce-code-review`, `/ce-compound`
      (the build-phase commands)
    - **gstack** — gives you `/office-hours`, `/plan-ceo-review`,
      `/plan-eng-review`, `/qa` (review gates and browser testing)

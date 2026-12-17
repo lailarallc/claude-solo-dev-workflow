@@ -152,8 +152,18 @@ to archive it and start a new arc.
 After all file updates are confirmed:
 
 1. Run `git status` to confirm what's changed.
-2. Run `git add -A` to stage all modified and new files.
-3. Run `git commit` with a multi-line message:
+2. **Secret check before staging.** Run `git status --porcelain
+   --untracked-files=all`. Look at new files (`??`, `A`) and changed
+   tracked files (`M`, and the new name in `R`); skip deletions (`D`).
+   If any file name, in any folder, matches `.env`, `.env.*` (except
+   `.env.example`), `*.env`, `*.pem`, `*.key`, `credentials.*` or
+   `secrets.*`, stop: name the file and do not stage anything. For a
+   new file, ask the user to add it to .gitignore. For a file git
+   already tracks, .gitignore does not help: tell the user to run
+   `git rm --cached <file>` and then add it to .gitignore. This
+   matters most here because the next steps push automatically.
+3. Run `git add -A` to stage all modified and new files.
+4. Run `git commit` with a multi-line message:
 
    ```
    wrap: <one-line session headline>
@@ -168,7 +178,7 @@ After all file updates are confirmed:
    `postgresql://…@host/db` BEFORE committing — a password in a commit
    body cannot be removed without rewriting history.
 
-4. Push to remote automatically:
+5. Push to remote automatically:
    - Run `git remote -v` to check if a remote exists.
    - If a remote exists, run `git push`. If on a branch that
      doesn't have an upstream yet, use `git push -u origin HEAD`.
@@ -176,7 +186,7 @@ After all file updates are confirmed:
      > "Committed locally. No remote configured — your work only
      > exists on this machine."
 
-5. Report back the commit hash, files changed, push status, and
+6. Report back the commit hash, files changed, push status, and
    the "Next" line so the user can see what's ready for tomorrow.
 
 ## Step 7: Tag suggestion (if applicable)

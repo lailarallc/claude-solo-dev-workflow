@@ -8,7 +8,7 @@ in the concept so you find problems now, not after you've built the
 wrong thing.
 
 Run this AFTER /clarify (you need a clear idea of what you're building)
-and BEFORE /plan-ceo-review or /ce:brainstorm.
+and BEFORE /plan-ceo-review or /ce-brainstorm.
 
 Argument: $ARGUMENTS
 - If $ARGUMENTS is provided, treat it as a summary of the project idea.
@@ -68,7 +68,7 @@ After the challenge, give an honest assessment:
 
 **Green light:** "The idea holds up. The main risk is [X], but
 you've thought about it. Proceed to /plan-ceo-review for the
-product gate, or /ce:brainstorm to start speccing it out."
+product gate, or /ce-brainstorm to start speccing it out."
 
 **Yellow light:** "The idea has potential, but [specific concern]
 needs to be resolved first. I'd suggest [specific action] before
