@@ -38,3 +38,9 @@ Durable choices with rationale. These hold until explicitly reversed.
 - **Why:** The batch runs without questions; these are owner-class, so the safe default is "don't change".
 - **Scope:** (1) The 6 consumer repos that vendor init.md were not re-vendored. (2) Nothing was installed into ~/.claude/commands; /update-workflow is the owner's step. (3) The 2026-05-16 "no worktrees" decision conflicts with the owner's global worktree rule (2026-11-11); package text left unchanged pending a ruling. (4) Unmerged branch claude/objective-keller-31a3a5 (1 commit, d2e38cb) left alone. (5) credentials.* / secrets.* left broad although they also ignore source files like secrets.py.
 - **Do not:** Treat any of these as decided; each is listed under Needs you in HANDOFF.md.
+
+### 2026-12-20 — OPEN-ITEMS #43: worktree rule, add-workflow commit, Step 3g reviewer, narrower secrets patterns
+
+- **Decision:** (1) templates/CLAUDE.md now says one worktree per change and defers to the global rule; this supersedes the 2026-05-16 "no worktrees" decision. (2) add-workflow Step 5 stages only the files Step 4 wrote, after dropping ignored ones (ported from claude-solo-dev-project-improvement-workflow). (3) improve.md Step 3g spawns a general-purpose reviewer subagent with the data checklist instead of naming the uninstalled data-science-reviewer. (4) init's .gitignore and the init/log/wrap secret checks name `credentials` and `secrets` with .json/.yml/.yaml/.toml only.
+- **Why:** Shawn listed these under "code can do without me" (OPEN-ITEMS #43, 2026-12-20). The old `credentials.*` / `secrets.*` also ignored and blocked source files such as secrets.py.
+- **Scope:** Installed copies in ~/.claude/commands are not touched; /update-workflow is the owner's step. The 7 consumer repos that vendor init.md are re-vendored under #44.

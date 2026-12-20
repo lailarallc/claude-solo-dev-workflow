@@ -106,8 +106,14 @@ venv/
 *.env
 *.pem
 *.key
-credentials.*
-secrets.*
+credentials.json
+credentials.yml
+credentials.yaml
+credentials.toml
+secrets.json
+secrets.yml
+secrets.yaml
+secrets.toml
 
 # Data files (uncomment if needed)
 # *.db
@@ -134,8 +140,9 @@ committed.
    --untracked-files=all`. Look at new files (`??`, `A`) and changed
    tracked files (`M`, and the new name in `R`); skip deletions (`D`).
    If any file name, in any folder, matches `.env`, `.env.*` (except
-   `.env.example`), `*.env`, `*.pem`, `*.key`, `credentials.*` or
-   `secrets.*`, stop: name the file and do not stage anything. For a
+   `.env.example`), `*.env`, `*.pem`, `*.key`, or `credentials` or
+   `secrets` with a `.json`, `.yml`, `.yaml` or `.toml` extension (a
+   source file such as `secrets.py` is not a match), stop: name the file and do not stage anything. For a
    new file, ask the user to add it to .gitignore. For a file git
    already tracks, .gitignore does not help: tell the user to run
    `git rm --cached <file>` and then add it to .gitignore.

@@ -86,23 +86,18 @@ FAILURES.md as relevant.
 
 ### Git branching and worktrees
 
-- **Work on main branch by default.** Do not create worktrees or
-  separate branches unless the user explicitly asks for one. The
-  overhead of merging back constantly is worse than the safety net
-  of isolation for a solo developer.
-- If you are already in a worktree when a session starts, push the
-  work to main or create a PR to merge it — don't leave work
-  stranded in a worktree.
-- Before risky or experimental changes, suggest creating a branch:
-  > "This is a significant change. Want to work on a branch so we
-  > can easily undo it if it doesn't work out?"
-- What counts as "risky": changing how the project is structured,
-  trying a new library, rewriting a working feature, anything where
-  you'd say "I'm not sure this will work."
-- Keep it simple: `git checkout -b experiment/short-description`
-  before the change, merge back to main if it works.
-- Don't require branches for small, safe changes. This is about
-  protecting against losing work, not adding process.
+- **One worktree per change.** Parallel sessions share this
+  checkout, so each change gets its own branch worktree, made from
+  `origin/main` beside the checkout (not inside it). Commit there.
+- Never commit in the shared checkout: it may sit on another
+  session's branch.
+- Merge to main when the gate is clean and the tests pass, then
+  remove the worktree and delete the merged branch.
+- If you find a worktree or branch someone else left, leave its work
+  alone and report it.
+- This follows the global rule in `~/.claude/CLAUDE.md` ("Worktree,
+  then merge to main when gated"); where they differ, the global
+  rule wins.
 
 ### Scope creep detection
 
