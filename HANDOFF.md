@@ -44,3 +44,15 @@
 **Next:** Item 1 above. Item 2 of the 2026-10-06 list (add-workflow.md drift in claude-solo-dev-project-improvement-workflow) is still open.
 
 ---
+
+## 2026-12-20 18:50
+
+**What changed:** Worktree rule, add-workflow commit, Step 3g reviewer and narrower secrets patterns fixed (PR #9, 27fb2a9)
+
+**Why:** OPEN-ITEMS #43 (2026-12-20). The template contradicted the global worktree rule; add-workflow failed on missing paths; Step 3g named an uninstalled agent; credentials.*/secrets.* hid secrets.py.
+
+**State:** Package fixed on main. Installed ~/.claude/commands copies unchanged. Consumer copies of init.md not yet re-vendored.
+
+**Next:** Re-vendor init.md into the consumer repos (OPEN-ITEMS #44); Shawn runs /update-workflow (#28).
+
+---
