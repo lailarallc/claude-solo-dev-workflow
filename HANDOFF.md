@@ -56,3 +56,15 @@
 **Next:** Re-vendor init.md into the consumer repos (OPEN-ITEMS #44); Shawn runs /update-workflow (#28).
 
 ---
+
+## 2026-12-20 19:11
+
+**What changed:** init.md (27fb2a9) re-vendored into the 7 repos that track a copy
+
+**Why:** OPEN-ITEMS #44. PRs: cost-of-saying-yes#14, edi-reconciliation-tool#30, monday-morning-report#9, product-master-data-model#14, retail-readiness-scorecard#7, where-the-money-comes-from#14, lailara-data-science-mcp#3.
+
+**State:** All merged; every main run green; live sites 200. Branch claude/objective-keller-31a3a5 kept: its DECISIONS entry (Claude-Code-only, beginner-focused, zero-dependency) and 2026-05-16 audit HANDOFF entry are not on main.
+
+**Next:** Shawn: bring the objective-keller entries onto main, or drop the branch.
+
+---
