@@ -214,24 +214,24 @@ STEP 2: Write your first plan in PLAN.md (do this now)
   WHY: Without a plan, sessions drift. The plan keeps both
   you and Claude focused on the same goal.
 
-STEP 3: Challenge the idea (recommended, takes 10 min)
+STEP 3: Challenge the idea (recommended)
 
   Before you start building, stress-test the idea:
 
-  /office-hours   — A critical-friend conversation that pokes
-                    holes in your concept. Finds problems now,
+  /ce-brainstorm  — Questions the idea with you, then writes
+                    down what to build. Finds problems now,
                     not after you've built the wrong thing.
 
-  /plan-ceo-review — Product gate. Checks: is this the right
-                    thing to build? Is the scope right? Does
-                    the plan make a clear case for why it
-                    matters?
+  /ce-plan        — Turns that into an implementation plan.
 
-  /plan-eng-review — Architecture gate. Checks: will the
-                    technical approach actually work? What's
-                    going to break? What's missing?
+  /ce-doc-review  — Product and technical check of the plan.
+                    Is this the right thing to build? Will
+                    the approach work? What's missing?
 
-  WHY: These take 10 minutes total and can save you days of
+  STOP after /ce-doc-review. Claude waits for your yes and
+  does not start /ce-work until you say so.
+
+  WHY: These are quick next to a build and can save you days of
   building something that doesn't hold up. You can skip them
   for quick/throwaway projects, but for anything you'll
   maintain, they're worth it.
@@ -249,8 +249,8 @@ STEP 4: Start building (you're ready)
   - Run /improve anytime you want to step back and make the
     project better — it audits your code and workflow files,
     then walks you through fixing what matters.
-  - Run /qa after building a feature to test it in a real
-    browser and catch things that look wrong.
+  - After building a feature, ask Claude to test it in the
+    built-in browser and catch things that look wrong.
 
 ---------------------------------------------------
 OPTIONAL: More skills you can use anytime

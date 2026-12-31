@@ -6,7 +6,7 @@ Run this before shipping, sharing, deploying, or calling something
 "done." It catches the things that work on your machine but break
 everywhere else.
 
-Run this AFTER /ce-code-review and /qa, BEFORE shipping or /ce-compound.
+Run this AFTER /ce-code-review and browser testing, BEFORE shipping or /ce-compound.
 
 Argument: $ARGUMENTS
 - If $ARGUMENTS is provided, treat it as context for what kind of
@@ -78,7 +78,7 @@ Search the codebase for things that should never be committed:
 
 ## Step 3: Does it actually work end-to-end?
 
-Beyond /qa's browser testing, check the full pipeline:
+Beyond browser testing, check the full pipeline:
 
 - If it's a data project: does the data load? Do the
   transformations run? Does the output generate?

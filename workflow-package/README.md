@@ -31,16 +31,14 @@ Claude Code to see them, or run `/commands` for a quick reference card.
 ### Before building
 | Command | What it does |
 |---|---|
-| `/office-hours` | Critical-friend conversation. Stress-tests your idea before you build it. |
-| `/plan-ceo-review` | Product gate. Is this worth building? Is the scope right? |
-| `/plan-eng-review` | Architecture gate. Will the technical approach work? |
+| `/ce-brainstorm` | Questions the idea with you, then writes down what to build. |
+| `/ce-doc-review` | Product and technical check of the plan. Run after `/ce-plan`, then stop: `/ce-work` waits for your yes. |
 
 ### While working
 | Command | What it does |
 |---|---|
 | `/log` | Save a checkpoint after each meaningful change. |
 | `/improve` | Audit and improve the project (code, tests, security, data). Also: `/improve audit-only`. |
-| `/qa` | Test the project in a real browser via gstack. |
 
 ### Before shipping
 | Command | What it does |
@@ -61,27 +59,26 @@ Claude Code to see them, or run `/commands` for a quick reference card.
 
 ## The workflow
 
-### New projects (13 steps)
+### New projects (11 steps)
 
 ```
 Phase 1 — Build the right thing
   1. /clarify            Interview until the idea is clear
-  2. /office-hours       Challenge the idea, find problems
-  3. /plan-ceo-review    Product check: worth building?
-  4. /plan-eng-review    Technical check: will it work?
+  2. /init               Scaffold project files
+  3. /ce-brainstorm      Challenge the idea, spec it out
+  4. /ce-plan            Detailed implementation plan
+  5. /ce-doc-review      Product + technical check of the plan
+     STOP: wait for your yes before the next step
 
 Phase 2 — Build it right
-  5. /init               Scaffold project files
-  6. /ce-brainstorm      Spec out the approach
-  7. /ce-plan            Detailed implementation plan
-  8. /ce-work            Execute the plan
-  9. /ce-code-review     Multi-reviewer code review
- 10. /qa                 Test it in a browser
+  6. /ce-work            Execute the plan
+  7. /ce-code-review     Multi-reviewer code review
+  8. Test it in the built-in browser
 
 Phase 3 — Finish and learn
- 11. /pre-ship           Verify it works from scratch, no secrets
- 12. /ce-compound        Capture learnings for future sessions
- 13. Ship
+  9. /pre-ship           Verify it works from scratch, no secrets
+ 10. /ce-compound        Capture learnings for future sessions
+ 11. Ship
 
 While working, repeat as needed:
      /log               After each meaningful change
@@ -92,19 +89,19 @@ While working, repeat as needed:
 
 ```
   1. /improve            Audit + fix (or /improve audit-only)
-  2. /qa                 Test the fixes in a browser
+  2. Test the fixes in the built-in browser
   3. /wrap               End the session
 ```
 
 ### Tier shortcuts
 
-You don't always need all 13 steps:
+You don't always need all 11 steps:
 
 | Tier | When | What to run |
 |---|---|---|
 | **Quick** | Throwaway, < 1 day | `/clarify` only, then build |
-| **Medium** | Feature, weekend project | Skip steps 2-4, start at `/clarify` then `/init` |
-| **Heavy** | Product, maintained > 3 months | All 13 steps |
+| **Medium** | Feature, weekend project | Skip step 5, start at `/clarify` then `/init` |
+| **Heavy** | Product, maintained > 3 months | All 11 steps |
 
 ---
 
@@ -132,7 +129,7 @@ You don't have to remember what to do — the workflow prompts you:
 |---|---|
 | Session starts | Shows available commands, checks if project is due for review |
 | You finish a task | "Good time to /log that." |
-| You built something visible | "Want to run /qa to test that?" |
+| You built something visible | "Want me to test it in the built-in browser?" |
 | You're about to stop | "Run /wrap before you go." |
 | You drift from the plan | Flags work outside PLAN.md |
 | You're about to make risky changes | Suggests creating a git branch first |
@@ -206,10 +203,6 @@ workflow-package/
 │   ├── pre-ship.md                      (/pre-ship — shipping checklist)
 │   ├── clarify.md                       (/clarify — interview until clear)
 │   ├── decompose.md                     (/decompose — split into testable steps)
-│   ├── office-hours.md                  (/office-hours — challenge idea)
-│   ├── plan-ceo-review.md              (/plan-ceo-review — product gate)
-│   ├── plan-eng-review.md              (/plan-eng-review — arch gate)
-│   ├── qa.md                            (/qa — browser testing)
 │   └── add-workflow.md                  (/add-workflow — retrofit)
 └── reference/
     ├── 95-percent-confidence-prompt.md  (project kickoff prompt)

@@ -26,7 +26,7 @@ The original workflow for solo portfolio projects. Emphasizes:
 - Measurable rules over vague guidance
 
 Core commands (full set in `workflow-package/slash-commands/`, which also
-includes `/qa`, `/pre-ship`, `/office-hours`, and plan-review commands):
+includes `/clarify`, `/decompose`, `/pre-ship` and `/commands`):
 
 - `/init` — Scaffold a new project with all workflow files and a guided walkthrough
 - `/log` — Save a checkpoint (what changed, what's next)

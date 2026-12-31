@@ -21,14 +21,12 @@ DURING SETUP
                  HANDOFF.md, etc.
 
 BEFORE BUILDING (challenge the idea first)
-  /office-hours  Critical-friend conversation. Pokes holes in
-                 your idea so you find problems before building.
+  /ce-brainstorm Questions the idea with you, then writes down
+                 what to build.
 
-  /plan-ceo-review  Product gate. Is this the right thing to
-                 build? Is the scope right? Does it matter?
-
-  /plan-eng-review  Architecture gate. Will the technical
-                 approach work? What's going to break?
+  /ce-doc-review Product and technical check. Run on the plan,
+                 after /ce-plan. Then stop: /ce-work does not
+                 start until you say yes.
 
 WHILE WORKING
   /log           Save a checkpoint. Run after each meaningful
@@ -39,10 +37,6 @@ WHILE WORKING
                  code, tests, security, and workflow files,
                  then walks you through fixing what matters.
                  Also: /improve audit-only (health check only).
-
-  /qa            Test the project in a real browser. Checks
-                 that things actually work, not just compile.
-                 Run after building or fixing something.
 
   /pre-ship      Pre-ship checklist. Verifies: runs from a
                  fresh clone, no hardcoded secrets, deps
@@ -63,22 +57,21 @@ FULL WORKFLOW ORDER — new projects
 
 Phase 1 — Build the right thing
    1. /clarify            Interview until the idea is clear
-   2. /office-hours       Challenge the idea, find problems
-   3. /plan-ceo-review    Product check: worth building?
-   4. /plan-eng-review    Technical check: will it work?
+   2. /init               Scaffold project files
+   3. /ce-brainstorm      Challenge the idea, spec it out
+   4. /ce-plan            Detailed implementation plan
+   5. /ce-doc-review      Product + technical check of the plan
+      STOP: wait for your yes before the next step
 
 Phase 2 — Build it right
-   5. /init               Scaffold project files
-   6. /ce-brainstorm      Spec out the approach
-   7. /ce-plan            Detailed implementation plan
-   8. /ce-work            Execute the plan
-   9. /ce-code-review     Multi-reviewer code review
-  10. /qa                 Test it in a browser
+   6. /ce-work            Execute the plan
+   7. /ce-code-review     Multi-reviewer code review
+   8. Test it in the built-in browser
 
 Phase 3 — Finish and learn
-  11. /pre-ship           Verify it works from scratch, no secrets
-  12. /ce-compound        Capture learnings for future sessions
-  13. Ship
+   9. /pre-ship           Verify it works from scratch, no secrets
+  10. /ce-compound        Capture learnings for future sessions
+  11. Ship
 
 While working, repeat as needed:
       /log               After each meaningful change
@@ -89,22 +82,22 @@ FULL WORKFLOW ORDER — improving existing projects
 ---------------------------------------------------
 
    1. /improve            Audit + fix (or /improve audit-only)
-   2. /qa                 Test the fixes in a browser
+   2. Test the fixes in the built-in browser
    3. /wrap               End the session
 
 ---------------------------------------------------
-TIER SHORTCUT — you don't always need all 13 steps
+TIER SHORTCUT — you don't always need all 11 steps
 ---------------------------------------------------
 
   Quick  (throwaway, < 1 day)
          /clarify only, then build
 
   Medium (feature, weekend project)
-         Skip steps 2-4. Start at /clarify, then
+         Skip step 5. Start at /clarify, then
          /init → /ce-brainstorm → /ce-plan → build.
 
   Heavy  (product, maintained > 3 months)
-         All 13 steps.
+         All 11 steps.
 
 ---------------------------------------------------
 TIP: Type / and you'll see a list of all commands.
