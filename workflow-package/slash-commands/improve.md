@@ -256,8 +256,7 @@ half-done.
 
 After all improvements are complete, if the project has any UI or
 browser-visible output, suggest:
-> "Want to run /qa to test these changes in a browser before we
-> wrap up?"
+> "Want me to test it in the built-in browser before we wrap up?"
 
 ## Step 7: Log the audit/improvement
 

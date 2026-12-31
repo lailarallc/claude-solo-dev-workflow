@@ -72,7 +72,7 @@ When you're done:
 5. Tell the user the suggested next command based on tier:
    - Quick: start coding, optionally `/decompose` first.
    - Medium: `/ce-brainstorm` (if CE installed) or proceed to coding.
-   - Heavy: `/office-hours` (if gstack installed) for product/eng review.
+   - Heavy: `/ce-brainstorm`, then `/ce-plan`, then `/ce-doc-review` for product/eng review. Stop there and wait for the user's yes before `/ce-work`.
 
 If `PLAN.md` already exists with content, append a new `## Goal` section with timestamp rather than overwriting.
 

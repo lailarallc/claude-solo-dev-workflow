@@ -112,10 +112,10 @@ mkdir -p ~/.claude/commands
 cp ~/projects/reference/claude-solo-dev-workflow/workflow-package/slash-commands/*.md ~/.claude/commands/
 ```
 
-### Step 3: Install the plugins
+### Step 3: Install the plugin
 
-The workflow uses two plugins that add powerful commands. Install
-them from inside Claude Code:
+The workflow uses one plugin that adds powerful commands. Install
+it from inside Claude Code:
 
 1. Open your terminal and type `claude` to start Claude Code.
 2. Type `/plugin` — this opens the plugin manager.
@@ -125,14 +125,12 @@ them from inside Claude Code:
    ```
 4. Go to the **Discover** tab and install:
    - **compound-engineering** — gives you `/ce-brainstorm`,
-     `/ce-plan`, `/ce-work`, `/ce-code-review`, `/ce-compound`
-     (the build-phase commands)
-   - **gstack** — gives you `/office-hours`, `/plan-ceo-review`,
-     `/plan-eng-review`, `/qa` (review gates and browser testing)
-5. Type `/reload-plugins` to activate them.
+     `/ce-plan`, `/ce-doc-review`, `/ce-work`, `/ce-code-review`,
+     `/ce-compound` (the planning, review and build commands)
+5. Type `/reload-plugins` to activate it.
 
 Don't worry about memorizing these commands — Claude will suggest
-them at the right time. You just need to install the plugins once.
+them at the right time. You just need to install the plugin once.
 
 ### Step 4: Verify it worked
 
